@@ -1,0 +1,45 @@
+[{
+  "foodData":{
+    "id": "brodernas",
+    "name": "Brödernas",
+    "logo": "🍔",
+    "color": "#2D5016",
+    "items": [
+      {
+        "id": "b1",
+        "name": "Classic Burger",
+        "calories": 580,
+        "protein": 28,
+        "carbs": 42,
+        "fat": 32,
+        "price": 119,
+        "sugar": 8,
+        "fiber": 2,
+        "saturatedFat": 14,
+        "sodium": 980
+      }
+    ]
+  },
+  {
+    "id": "burgerking",
+    "name": "Burger King",
+    "logo": "👑",
+    "color": "#D62300",
+    "items": [
+      {
+        "id": "bk1",
+        "name": "Whopper",
+        "calories": 657,
+        "protein": 28,
+        "carbs": 49,
+        "fat": 40,
+        "price": 89,
+        "sugar": 11,
+        "fiber": 2,
+        "saturatedFat": 12,
+        "sodium": 980
+      }
+    ]
+  }
+}
+]
