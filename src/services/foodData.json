@@ -1,0 +1,354 @@
+[
+  {
+    "id": "brodernas",
+    "name": "Brödernas",
+    "logo": "🍔",
+    "color": "#2D5016",
+    "items": [
+      {
+        "id": "b1",
+        "name": "Classic Burger",
+        "calories": 580,
+        "protein": 28,
+        "carbs": 42,
+        "fat": 32,
+        "price": 119,
+        "sugar": 8,
+        "fiber": 2,
+        "saturatedFat": 14,
+        "sodium": 980
+      },
+      {
+        "id": "b2",
+        "name": "Cheese Burger",
+        "calories": 650,
+        "protein": 32,
+        "carbs": 44,
+        "fat": 38,
+        "price": 129,
+        "sugar": 9,
+        "fiber": 2,
+        "saturatedFat": 18,
+        "sodium": 1150
+      },
+      {
+        "id": "b3",
+        "name": "BBQ Bacon Burger",
+        "calories": 780,
+        "protein": 38,
+        "carbs": 48,
+        "fat": 45,
+        "price": 149,
+        "sugar": 14,
+        "fiber": 2,
+        "saturatedFat": 20,
+        "sodium": 1420
+      },
+      {
+        "id": "b4",
+        "name": "Chicken Burger",
+        "calories": 520,
+        "protein": 35,
+        "carbs": 40,
+        "fat": 24,
+        "price": 135,
+        "sugar": 6,
+        "fiber": 2,
+        "saturatedFat": 8,
+        "sodium": 890
+      },
+      {
+        "id": "b5",
+        "name": "Veggie Burger",
+        "calories": 420,
+        "protein": 18,
+        "carbs": 52,
+        "fat": 16,
+        "price": 125,
+        "sugar": 7,
+        "fiber": 6,
+        "saturatedFat": 4,
+        "sodium": 720
+      },
+      {
+        "id": "b6",
+        "name": "Fries",
+        "calories": 320,
+        "protein": 4,
+        "carbs": 42,
+        "fat": 15,
+        "price": 35,
+        "sugar": 0,
+        "fiber": 4,
+        "saturatedFat": 3,
+        "sodium": 280
+      }
+    ]
+  },
+  {
+    "id": "burgerking",
+    "name": "Burger King",
+    "logo": "👑",
+    "color": "#D62300",
+    "items": [
+      {
+        "id": "bk1",
+        "name": "Whopper",
+        "calories": 657,
+        "protein": 28,
+        "carbs": 49,
+        "fat": 40,
+        "price": 89,
+        "sugar": 11,
+        "fiber": 2,
+        "saturatedFat": 12,
+        "sodium": 980
+      },
+      {
+        "id": "bk2",
+        "name": "Double Whopper",
+        "calories": 900,
+        "protein": 48,
+        "carbs": 49,
+        "fat": 58,
+        "price": 119,
+        "sugar": 11,
+        "fiber": 2,
+        "saturatedFat": 22,
+        "sodium": 1050
+      },
+      {
+        "id": "bk3",
+        "name": "Chicken Royale",
+        "calories": 570,
+        "protein": 25,
+        "carbs": 48,
+        "fat": 31,
+        "price": 79,
+        "sugar": 7,
+        "fiber": 2,
+        "saturatedFat": 6,
+        "sodium": 1080
+      },
+      {
+        "id": "bk4",
+        "name": "Bacon King",
+        "calories": 1150,
+        "protein": 61,
+        "carbs": 49,
+        "fat": 79,
+        "price": 129,
+        "sugar": 10,
+        "fiber": 2,
+        "saturatedFat": 32,
+        "sodium": 2150
+      },
+      {
+        "id": "bk5",
+        "name": "King Fries",
+        "calories": 380,
+        "protein": 5,
+        "carbs": 48,
+        "fat": 19,
+        "price": 32,
+        "sugar": 0,
+        "fiber": 4,
+        "saturatedFat": 4,
+        "sodium": 330
+      }
+    ]
+  },
+  {
+    "id": "mcdonalds",
+    "name": "McDonald's",
+    "logo": "🍟",
+    "color": "#FFC72C",
+    "items": [
+      {
+        "id": "mc1",
+        "name": "Big Mac",
+        "calories": 550,
+        "protein": 25,
+        "carbs": 45,
+        "fat": 30,
+        "price": 79,
+        "sugar": 9,
+        "fiber": 3,
+        "saturatedFat": 11,
+        "sodium": 1010
+      },
+      {
+        "id": "mc2",
+        "name": "Quarter Pounder",
+        "calories": 520,
+        "protein": 30,
+        "carbs": 42,
+        "fat": 26,
+        "price": 85,
+        "sugar": 10,
+        "fiber": 2,
+        "saturatedFat": 13,
+        "sodium": 1120
+      },
+      {
+        "id": "mc3",
+        "name": "McChicken",
+        "calories": 400,
+        "protein": 14,
+        "carbs": 39,
+        "fat": 22,
+        "price": 49,
+        "sugar": 5,
+        "fiber": 2,
+        "saturatedFat": 4,
+        "sodium": 780
+      },
+      {
+        "id": "mc4",
+        "name": "McNuggets 6pc",
+        "calories": 250,
+        "protein": 15,
+        "carbs": 15,
+        "fat": 15,
+        "price": 55,
+        "sugar": 0,
+        "fiber": 1,
+        "saturatedFat": 3,
+        "sodium": 540
+      },
+      {
+        "id": "mc5",
+        "name": "French Fries",
+        "calories": 320,
+        "protein": 5,
+        "carbs": 43,
+        "fat": 15,
+        "price": 29,
+        "sugar": 0,
+        "fiber": 4,
+        "saturatedFat": 2,
+        "sodium": 260
+      }
+    ]
+  },
+  {
+    "id": "max",
+    "name": "MAX",
+    "logo": "🍔",
+    "color": "#E31E24",
+    "items": [
+      {
+        "id": "mx1",
+        "name": "Original Burger",
+        "calories": 670,
+        "protein": 32,
+        "carbs": 50,
+        "fat": 38,
+        "price": 89,
+        "sugar": 10,
+        "fiber": 3,
+        "saturatedFat": 14,
+        "sodium": 980
+      },
+      {
+        "id": "mx2",
+        "name": "Frisco Burger",
+        "calories": 740,
+        "protein": 36,
+        "carbs": 48,
+        "fat": 42,
+        "price": 99,
+        "sugar": 9,
+        "fiber": 3,
+        "saturatedFat": 16,
+        "sodium": 1100
+      },
+      {
+        "id": "mx3",
+        "name": "Chicken Burger",
+        "calories": 520,
+        "protein": 29,
+        "carbs": 44,
+        "fat": 24,
+        "price": 85,
+        "sugar": 7,
+        "fiber": 2,
+        "saturatedFat": 6,
+        "sodium": 890
+      },
+      {
+        "id": "mx4",
+        "name": "Sweet Potato Fries",
+        "calories": 350,
+        "protein": 4,
+        "carbs": 45,
+        "fat": 17,
+        "price": 39,
+        "sugar": 6,
+        "fiber": 5,
+        "saturatedFat": 3,
+        "sodium": 300
+      }
+    ]
+  },
+  {
+    "id": "kfc",
+    "name": "KFC",
+    "logo": "🍗",
+    "color": "#C8102E",
+    "items": [
+      {
+        "id": "kf1",
+        "name": "Original Chicken",
+        "calories": 320,
+        "protein": 24,
+        "carbs": 10,
+        "fat": 20,
+        "price": 49,
+        "sugar": 0,
+        "fiber": 1,
+        "saturatedFat": 5,
+        "sodium": 870
+      },
+      {
+        "id": "kf2",
+        "name": "Zinger Burger",
+        "calories": 450,
+        "protein": 28,
+        "carbs": 43,
+        "fat": 20,
+        "price": 69,
+        "sugar": 6,
+        "fiber": 2,
+        "saturatedFat": 4,
+        "sodium": 990
+      },
+      {
+        "id": "kf3",
+        "name": "Hot Wings",
+        "calories": 390,
+        "protein": 26,
+        "carbs": 9,
+        "fat": 28,
+        "price": 59,
+        "sugar": 0,
+        "fiber": 1,
+        "saturatedFat": 6,
+        "sodium": 1040
+      },
+      {
+        "id": "kf4",
+        "name": "Fries",
+        "calories": 300,
+        "protein": 4,
+        "carbs": 40,
+        "fat": 14,
+        "price": 29,
+        "sugar": 0,
+        "fiber": 4,
+        "saturatedFat": 2,
+        "sodium": 260
+      }
+    ]
+  }
+]
