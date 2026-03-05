@@ -11,3 +11,7 @@ $default-color: beige;
 
 // Färg/style för text.
 $primary-text-color: black;
+
+body {
+  background-color: $primary-color;
+}
