@@ -1,5 +1,5 @@
 <template>
-  <main class="mainBody">
+  <main class="main-body">
 
   </main>
 </template>
