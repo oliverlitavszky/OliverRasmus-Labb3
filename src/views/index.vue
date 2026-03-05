@@ -24,6 +24,7 @@
 ></source>
 
 <style lang="scss" scoped>
+@use "../sass/global.scss" as *;
 .nutri-tracker p {
   @include p-text;
 }
