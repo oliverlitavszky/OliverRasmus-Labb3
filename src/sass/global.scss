@@ -5,9 +5,9 @@
 }
 
 // Main färger för hemsidan.
-$primary-color: #396a28;
-$secondary-color: #a85b28;
-$default-color: beige;
+$primary-color: #40782d;
+$secondary-color: #E67E22;
+$default-color: #ffefdf;
 
 // Färg/style för text.
 $primary-text-color: black;
@@ -18,9 +18,20 @@ $primary-text-color: black;
 
 @mixin p-text {
   font-size: 16px;
-  font-weight: bold;
 }
 
 @mixin cards {}
 
-@mixin navbar {}
+@mixin navbar {
+  border-radius: 2em;
+  border: 2px $secondary-color solid;
+
+}
+
+@mixin footer {
+  position: absolute;
+  bottom: 0;
+  height: 10em;
+  width: 100%;
+
+}
