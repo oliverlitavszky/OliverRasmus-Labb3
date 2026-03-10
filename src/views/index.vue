@@ -34,14 +34,24 @@
 
     <main class="main-body">
       <section class="restaurang-card"></section>
+      <!-- Sätter in Jämnförelse funktionen -->
+      <CompareComponent />
     </main>
 
     <footer class="footer"></footer>
 </template>
 
-<source
+<script>
+import CompareComponent from '../components/Compare.vue';
 
-></source>
+export default {
+  name: 'IndexView',
+  components: {
+    CompareComponent
+  }
+};
+</script>
+
 
 <style lang="scss" scoped>
 //Använder sass filen för att importera alla variabler för css.
