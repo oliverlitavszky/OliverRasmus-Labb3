@@ -7,28 +7,26 @@
     <!-- Navigation bar med menun, loggan och andra viktiga komponenter. -->
     <nav class="navbar">
         <img class="logo" src="/src/assets/nutrilogo.png" alt="" srcset="">
-        <h1 class="nutri">Nutri</h1>
-        <h1 class="choice">Choice</h1>
+        <h1>NutriChoice</h1>
       <div class="nav-menu"></div>
       <!-- Menuer för att använda hemsidan. -->
       <ul class="nav-links">
-        <li>Compare</li>
-        <li>Calculator</li>
-        <li>Login</li>
+        <a href="#">Track</a>
+        <button @click="toggleCal">Track</button>
+        <a href="#">Login</a>
     </ul>
     </nav>
 
     <header class="hero">
       <div class="hero-content">
-        <!-- <h1>Välj smarte direkt.</h1>
-        <p>Personalized nutrition and healthy recipes.</p>
-        <button>Get Started</button> -->
-        <div class="cal-window">
-          <div class="calories"></div>
-          <div class="fibre"></div>
-          <div class="protein"></div>
-          <div class="fats"></div>
-        </div>
+        <transition name="fade">
+          <div v-show="showCalWindow" class="cal-window">
+            <div class="calories"><p>Calores</p></div>
+            <div class="fibre"><p>Fibres</p></div>
+            <div class="protein"><p>Protein</p></div>
+            <div class="fats"><p>Fats</p></div>
+          </div>
+        </transition>
       </div>
     </header>
 
@@ -44,12 +42,24 @@
 <script>
 import CompareComponent from '../components/Compare.vue';
 
-export default {
-  name: 'IndexView',
-  components: {
-    CompareComponent
+  export default {
+    name: 'IndexView',
+    components: {
+      CompareComponent
+    },
+  data() {
+    return {
+      showCalWindow: false
+     }
+    },
+
+  methods: {
+    toggleCal() {
+      this.showCalWindow = !this.showCalWindow
+    }
   }
 };
+
 </script>
 
 
@@ -74,22 +84,34 @@ body {
 
 .navbar{
   @include navbar;
-
 }
 
 .navbar h1 {
-  font-family: 'Inter', sans-serif;
   position: relative;
-  text-decoration: underline white;
+  text-decoration: underline $primary-color;
   text-shadow: 1px 1px 0 black;
-  font-size: 42px;
-  color: $primary-text-color;
+  font-size: 32px;
+  color: white;
 }
 
-.navbar ul {
+.navbar h1:hover {
+  text-decoration: underline $secondary-color;
+}
+
+.nav-links {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 50px;   // controls spacing between li items
+  margin: auto;
+  padding: 0;
+}
+
+.nav-links a {
+
+  color: white;
+  text-decoration: none;
+  background: none;
+  border: none;
 }
 
 .logo {
@@ -97,11 +119,12 @@ body {
 }
 
 .navbar .logo {
-  margin-left: 15%;
+  margin-left: 0%;
 }
 
 .hero{
   @include hero;
+  height: 500px;
 }
 
 .hero-video {
@@ -123,51 +146,72 @@ body {
 // }
 
 .cal-window {
-  height: 60vh;
+  height: 45vh;
   width: 120vh;
   background-color: $default-color;
-  margin-bottom: 25%;
-  border-radius: 2%;
+  border-radius: 10px;
   display: flex;
   justify-content: space-around;
+  box-shadow: 0px 0px 5px 0px black;
 }
 
 .cal-window div {
-  margin-top: 5%;
+  margin-top: 8%;
   border-radius: 100%;
 
 }
 
+.cal-window p {
+  text-align: center;
+  margin-top: 6em;
+  color: black;
+}
+
 .calories {
-  height: 15vh;
-  width: 15vh;
-  background-color: #f42d2d6a;
-  box-shadow: 0px 0px 25px 0px #f42d2d;
+  height: 8vh;
+  width: 8vh;
+  background-color:rgb(255, 0, 0, 0.10);
+  box-shadow: 0px 0px 40px 0px #f42d2d55;
 }
 
 .fibre {
-  height: 15vh;
-  width: 15vh;
-  background-color: #4bf42d62;
-  box-shadow: 0px 0px 25px 0px #4bf42d;
+  height: 8vh;
+  width: 8vh;
+  background-color: rgb(0, 255, 0, 0.10);
+  box-shadow: 0px 0px 40px 0px #4bf42d55;
 }
 
 .fats {
-  height: 15vh;
-  width: 15vh;
-  background-color: #f4b52d6b;
-  box-shadow: 0px 0px 25px 0px #f4b52d;
+  height: 8vh;
+  width: 8vh;
+  background-color:rgb(255, 155, 0, 0.10);
+  box-shadow: 0px 0px 40px 0px #f4b52d55;
 }
 
 .protein {
-  height: 15vh;
-  width: 15vh;
-  background-color: #2d37f46c;
-  box-shadow: 0px 0px 25px 0px #2d37f4;
+  height: 8vh;
+  width: 8vh;
+  background-color: rgb(0, 0, 255, 0.10);
+  box-shadow: 0px 0px 40px 0px #2d37f455;
+}
+
+.calories .fibre .fats .protein {
+  height: 8vh;
+  width: 8vh;
 }
 
 .footer {
   @include footer;
   background-color: $secondary-color;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>

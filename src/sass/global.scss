@@ -7,7 +7,7 @@
 // Main färger för hemsidan.
 $primary-color: #40782d;
 $secondary-color: #E67E22;
-$default-color: #ffefdf;
+$default-color: #f9f7f1;
 
 // Färg/style för text.
 $primary-text-color: #40782d;
@@ -31,18 +31,24 @@ $primary-color-hover: #47932d;
 }
 
 @mixin logo {
-  height: 64px;
-  width: 74px;
+  height: 45px;
+  width: 53px;
   margin-left: 0;
+  padding: 5px;
+
 }
 
 @mixin navbar {
-  min-height: 50px;
-  max-width: 100%;
+  min-height: 40px;
+  max-width: 60%;
   margin: 0 auto;
   display: flex;
-  align-items: center;
+align-items: center;
   background-color: (rgb(0, 0, 0, 0.6));
+  margin-top: 1em;
+  margin-bottom: 1em;
+  border-radius: 10px;
+  box-shadow: 0px 0px 5px 0px black;
 }
 
 @mixin hero {
@@ -51,7 +57,6 @@ $primary-color-hover: #47932d;
   overflow: hidden;
   z-index: 5;
   display: flex;
-  align-items: center;
   justify-content: center;
   color: white;
 }
@@ -71,5 +76,4 @@ $primary-color-hover: #47932d;
   bottom: 0;
   height: 10em;
   width: 100%;
-
 }
