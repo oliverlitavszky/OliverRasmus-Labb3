@@ -1,6 +1,6 @@
 <template>
 
-    <video autoplay muted loop playsinline class="hero-video">
+    <video ref="heroVideo" autoplay muted loop playsinline class="hero-video">
         <source src="/src/assets/stockvideo.mp4" type="video/mp4">
     </video>
 
@@ -57,6 +57,9 @@ import CompareComponent from '../components/Compare.vue';
     toggleCal() {
       this.showCalWindow = !this.showCalWindow
     }
+  },
+  mounted() {
+    this.$refs.heroVideo.playbackRate = 0.8;
   }
 };
 
@@ -124,7 +127,6 @@ body {
 
 .hero{
   @include hero;
-  height: 500px;
 }
 
 .hero-video {
