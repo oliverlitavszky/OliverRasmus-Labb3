@@ -11,8 +11,8 @@
       <div class="nav-menu"></div>
       <!-- Menuer för att använda hemsidan. -->
       <ul class="nav-links">
-        <a href="#">Track</a>
-        <button @click="toggleCal">Track</button>
+        <a href="#" @click="toggleCal">Track</a>
+        <a href="#">Compare</a>
         <a href="#">Login</a>
     </ul>
     </nav>
@@ -21,10 +21,10 @@
       <div class="hero-content">
         <transition name="fade">
           <div v-show="showCalWindow" class="cal-window">
-            <div class="calories"><p>Calores</p></div>
-            <div class="fibre"><p>Fibres</p></div>
-            <div class="protein"><p>Protein</p></div>
-            <div class="fats"><p>Fats</p></div>
+            <div class="calories"><p>Calories <br> 2000</p></div>
+            <div class="fibre"><p>Fibres <br> 110</p></div>
+            <div class="protein"><p>Protein <br>60</p></div>
+            <div class="fats"><p>Fats <br> 25</p></div>
           </div>
         </transition>
       </div>
@@ -36,7 +36,7 @@
       <CompareComponent />
     </main>
 
-    <footer class="footer"></footer>
+    <!-- <footer class="footer"></footer> -->
 </template>
 
 <script>
@@ -59,7 +59,7 @@ import CompareComponent from '../components/Compare.vue';
     }
   },
   mounted() {
-    this.$refs.heroVideo.playbackRate = 0.8;
+    this.$refs.heroVideo.playbackRate = 0.7;
   }
 };
 
@@ -117,6 +117,10 @@ body {
   border: none;
 }
 
+.nav-links a:hover {
+  text-decoration: underline white;
+}
+
 .logo {
   @include logo;
 }
@@ -131,6 +135,9 @@ body {
 
 .hero-video {
   @include hero-video;
+  filter: brightness(0.6) blur(6px);
+  transform: scale(1.1);
+  object-fit: cover;
 }
 
 .hero-content {
