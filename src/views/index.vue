@@ -1,3 +1,5 @@
+
+
 <template>
 
     <video ref="heroVideo" autoplay muted loop playsinline class="hero-video">
@@ -12,7 +14,7 @@
       <!-- Menuer för att använda hemsidan. -->
       <ul class="nav-links">
         <a href="#" @click="toggleCal">Track</a>
-        <a href="#">Compare</a>
+        <a href="#" @click="toggleCompare">Compare</a>
         <a href="#">Login</a>
     </ul>
     </nav>
@@ -49,14 +51,14 @@ import CompareComponent from '../components/Compare.vue';
     },
   data() {
     return {
-      showCalWindow: false
-     }
+      showCalWindow: false,
+      }
     },
 
   methods: {
     toggleCal() {
       this.showCalWindow = !this.showCalWindow
-    }
+    },
   },
   mounted() {
     this.$refs.heroVideo.playbackRate = 0.7;

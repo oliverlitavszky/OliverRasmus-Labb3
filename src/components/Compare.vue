@@ -1,5 +1,5 @@
 <template>
-  <div class="compare-overlay">
+  <div v-show="showCompareWindow" class="compare-overlay">
     <!-- simple search box -->
     <input
       v-model="searchQuery"
@@ -76,8 +76,9 @@ export default {
         'fiber',
         'saturatedFat',
         'sodium',
-        'price'
-      ]
+        'price',
+      ],
+      showCompareWindow: false
     };
   },
   methods: {
@@ -106,6 +107,9 @@ export default {
     },
     remove(index) {
       this.selectedFoods.splice(index, 1);
+    },
+    toggleCompare() {
+      this.showCompareWindow = !this.showCompareWindow
     }
   }
 };
@@ -144,7 +148,7 @@ li {
 button {
   margin-left: 8px;
   padding: 5px 10px;
-  background-color:darkorange; 
+  background-color:darkorange;
   color: white;
   border: none;
   border-radius: 3px;
@@ -191,7 +195,7 @@ h3 {
     border-radius: 8px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     max-width: 80%;
-    width: 400px;                 
+    width: 400px;
     max-height: 70vh;
     overflow-y: auto;
   }
