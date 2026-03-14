@@ -123,6 +123,13 @@ html, body {
  width: 10%;
 }
 
+.hero-content button:hover {
+ @include button;
+ background-color: $secondary-color;
+ text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+ width: 10%;
+}
+
 .main-body {
   padding: 60px 20px 20px;
   height: 100vh;

@@ -64,7 +64,7 @@ export default {
 }
 
 .nav-links a:hover {
-  text-decoration: underline white;
+  text-decoration: underline $secondary-color;
 }
 
 button {
