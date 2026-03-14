@@ -39,20 +39,22 @@ $primary-color-hover: #47932d;
 }
 
 @mixin navbar {
+  position: fixed;
   min-height: 40px;
-  max-width: 60%;
-  margin: 0 auto;
+  width: 60%;
+  top: 0;
+  left: 0;
+  z-index: 100;
   display: flex;
+  justify-content: center;
   align-items: center;
   background-color: (rgb(0, 0, 0, 0.6));
   margin-top: 5px;
-  margin-bottom: 1em;
   border-radius: 10px;
   box-shadow: 0px 0px 0px 1px black;
 }
 
 @mixin hero {
-  position: relative;
   height: 100vh;
   overflow: hidden;
   z-index: 5;

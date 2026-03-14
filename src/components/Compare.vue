@@ -78,7 +78,7 @@ export default {
         'sodium',
         'price',
       ],
-      showCompareWindow: false
+      // showCompareWindow: false
     };
   },
   methods: {
@@ -108,10 +108,13 @@ export default {
     remove(index) {
       this.selectedFoods.splice(index, 1);
     },
-    toggleCompare() {
-      this.showCompareWindow = !this.showCompareWindow
-    }
-  }
+    // toggleCompare() {
+    //   this.showCompareWindow = !this.showCompareWindow
+    // }
+  },
+   props:{
+    showCompareWindow:Boolean
+}
 };
 </script>
 
