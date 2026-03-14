@@ -1,10 +1,10 @@
 <template>
   <!-- Navigation bar med menun, loggan och andra viktiga komponenter. -->
 <nav class="navbar">
-  <img class="logo" src="/src/assets/nutrilogo.png" alt="">
-  <h1>NutriChoice</h1>
-
-  <div class="nav-menu"></div>
+  <div class="navbar-left">
+    <img class="logo" src="/src/assets/nutrilogo.png" alt="">
+    <h1>NutriChoice</h1>
+  </div>
 
   <ul class="nav-links">
     <a href="#" class="nav-link" @click="$emit('toggleCal')">Track</a>
@@ -23,12 +23,17 @@ export default {
 <style scoped lang="scss">
 @use "../sass/global.scss" as *;
 
-.navbar{
+.navbar {
   @include navbar;
   display: flex;
-  margin-left: 20%;
+  align-items: center;
+  justify-content: space-between;
 }
 
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
 .navbar h1 {
   position: relative;
   text-decoration: underline $primary-color;
@@ -44,9 +49,10 @@ export default {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 50px;
-  margin: auto;
-  padding: 0;
+  gap: 25px;
+  margin-right: 10%;
+  font-weight: 500;
+  font-size: 15px;
 }
 
 .nav-links a {
@@ -54,18 +60,24 @@ export default {
   text-decoration: none;
   background: none;
   border: none;
+
 }
 
 .nav-links a:hover {
   text-decoration: underline white;
 }
 
+button {
+  @include button;
+  margin: auto 0;
+  width: 10%;
+}
 
 .logo {
   @include logo;
+  margin-right: auto;
 }
 
-.navbar .logo {
-  margin-left: 0%;
-}
+
+
 </style>

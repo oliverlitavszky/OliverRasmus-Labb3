@@ -9,15 +9,19 @@ $primary-color: #40782d;
 $secondary-color: #E67E22;
 $default-color: #f9f7f1;
 
+// Färger för knappar
+$button-color1: #66a353;
+
 // Färg/style för text.
 $primary-text-color: #40782d;
 $primary-color-hover: #47932d;
 
 @mixin button {
-  background: $primary-color;
+  background: $button-color1;
   border: none;
   padding: 12px 22px;
-  border-radius: 8px;
+  border-radius: 32px;
+  backdrop-filter: blur(12px);
   font-size: 16px;
   margin-top: 15px;
   cursor: pointer;
@@ -40,16 +44,17 @@ $primary-color-hover: #47932d;
 
 @mixin navbar {
   position: fixed;
-  min-height: 40px;
-  width: 60%;
-  top: 0;
-  left: 0;
+  min-height: 55px;
+  width: 75%;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 100;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: (rgb(0, 0, 0, 0.6));
-  margin-top: 5px;
+  background-color: (rgb(0, 0, 0, 0.4));
+  backdrop-filter: blur(16px) saturate(180%);
+  margin-top: 10px;
   border-radius: 10px;
   box-shadow: 0px 0px 0px 1px black;
 }

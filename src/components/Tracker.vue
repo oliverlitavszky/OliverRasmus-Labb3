@@ -32,10 +32,11 @@ export default {
 
 html {
   @include hero;
-  position: fixed;
+
 }
 
 .cal-window {
+  position: absolute;
   height: 45vh;
   width: 120vh;
   background-color: $default-color;

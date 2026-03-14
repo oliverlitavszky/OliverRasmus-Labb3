@@ -11,10 +11,8 @@
 
     <div class="hero-content">
       <h1 class="hero-text">Välj smartare direkt.</h1>
-      <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller.</p>
-      <br>
-      Registera dig och börja räkna direkt
-      <button>Registrera</button>
+      <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller. Registera dig och börja räkna direkt.</p>
+      <button>Registrera dig</button>
       <Tracker :showTracker="showTracker"/>
     </div>
   </header>
@@ -54,7 +52,7 @@ export default {
     }
   },
   mounted() {
-    this.$refs.heroVideo.playbackRate = 0.7;
+    this.$refs.heroVideo.playbackRate = 0.8;
   }
 };
 </script>
@@ -83,7 +81,7 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.5) blur(10px);
+  filter: brightness(0.5) blur(0px);
   transform: scale(1.1);
   z-index: 0;
 }
@@ -101,18 +99,21 @@ html, body {
 }
 
 .hero-content {
-  margin-top: 5%;
+  margin-top: 10%;
 }
 
 .hero-text {
-  font-size: 52px;
-  font-weight: bold;
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  font-weight: 500;
   text-shadow: 0 4px 20px rgba(0,0,0,0.8);
   margin-bottom: 20px;
 }
 
 .hero-content p {
    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+   max-width: 45%;
+   font-weight: 350;
 }
 
 .hero-content button {
@@ -124,6 +125,7 @@ html, body {
 
 .main-body {
   padding: 60px 20px 20px;
+  height: 100vh;
 }
 
 /* --- Transitions --- */
