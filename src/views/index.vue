@@ -1,7 +1,13 @@
 <template>
 
   <!-- Navbar -->
-  <Navbar @toggleCal="toggleCal" @toggleCompare="toggleCompare"/>
+  <Navbar
+    :user="currentUser"
+    @toggleCal="toggleCal"
+    @toggleCompare="toggleCompare"
+    @openAuth="openAuth"
+    @logout="logout"
+  />
 
   <!-- Hero content med video -->
   <header class="hero">
@@ -11,7 +17,7 @@
 
     <div class="hero-content">
       <h1 class="hero-text">Välj smartare direkt.</h1>
-      <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller. Registera dig <strong>nu</strong> och börja räkna direkt.</p>
+      <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller. Registera dig och börja räkna direkt.</p>
       <button>Registrera dig</button>
       <Tracker :showTracker="showTracker"/>
     </div>
@@ -23,24 +29,38 @@
     <CompareComponent :showCompareWindow="showCompareWindow"/>
   </main>
 
+  <AuthModal
+    :show="showAuthModal"
+    :mode="authMode"
+    @close="showAuthModal = false"
+    @login="onLogin"
+    @register="onRegister"
+    @switch-mode="switchAuthMode"
+  />
 </template>
 
 <script>
 import CompareComponent from '../components/Compare.vue';
 import Navbar from '../components/Navbar.vue';
 import Tracker from '../components/Tracker.vue'
+import AuthModal from '../components/AuthModal.vue';
+import { getCurrentUser, logoutUser } from '../services/functions';
 
 export default {
   name: 'IndexView',
   components: {
     CompareComponent,
     Navbar,
-    Tracker
+    Tracker,
+    AuthModal
   },
   data() {
     return {
       showTracker: false,
-      showCompareWindow: false
+      showCompareWindow: false,
+      showAuthModal: false,
+      authMode: 'login',
+      currentUser: null
     }
   },
   methods: {
@@ -49,10 +69,29 @@ export default {
     },
     toggleCompare() {
       this.showCompareWindow = !this.showCompareWindow
+    },
+    openAuth(mode = 'login') {
+      this.authMode = mode;
+      this.showAuthModal = true;
+    },
+    onLogin({ email }) {
+      this.currentUser = { email };
+    },
+    onRegister({ email }) {
+      this.currentUser = { email };
+    },
+    switchAuthMode(mode) {
+      this.authMode = mode;
+      this.showAuthModal = true;
+    },
+    logout() {
+      logoutUser();
+      this.currentUser = null;
     }
   },
   mounted() {
     this.$refs.heroVideo.playbackRate = 0.8;
+    this.currentUser = getCurrentUser();
   }
 };
 </script>

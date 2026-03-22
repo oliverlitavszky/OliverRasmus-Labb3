@@ -148,3 +148,56 @@ export const findBestByMetric = (metric = 'calories', limit = 5) => {
 
   return sorted.slice(0, limit);
 };
+
+// --- Enkel lokal "auth"-hantering (lagring i localStorage) ---
+const STORAGE_USERS_KEY = 'nutriChoiceUsers';
+const STORAGE_CURRENT_USER_KEY = 'nutriChoiceCurrentUser';
+
+const getStoredUsers = () => {
+  try {
+    const raw = localStorage.getItem(STORAGE_USERS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+};
+
+const setStoredUsers = (users) => {
+  localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+};
+
+export const registerUser = (email, password) => {
+  const users = getStoredUsers();
+  const existing = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+  if (existing) {
+    return { success: false, message: 'E‑post används redan. Logga in istället.' };
+  }
+
+  users.push({ email, password });
+  setStoredUsers(users);
+  localStorage.setItem(STORAGE_CURRENT_USER_KEY, email);
+  return { success: true };
+};
+
+export const loginUser = (email, password) => {
+  const users = getStoredUsers();
+  const user = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+  if (!user) {
+    return { success: false, message: 'Inget konto hittades med den här e‑posten.' };
+  }
+  if (user.password !== password) {
+    return { success: false, message: 'Fel lösenord. Försök igen.' };
+  }
+
+  localStorage.setItem(STORAGE_CURRENT_USER_KEY, email);
+  return { success: true };
+};
+
+export const getCurrentUser = () => {
+  const email = localStorage.getItem(STORAGE_CURRENT_USER_KEY);
+  return email ? { email } : null;
+};
+
+export const logoutUser = () => {
+  localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
+};

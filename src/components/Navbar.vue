@@ -7,16 +7,31 @@
   </div>
 
   <ul class="nav-links">
-    <a href="#" class="nav-link" @click="$emit('toggleCal')">Track</a>
-    <a href="#" class="nav-link" @click="$emit('toggleCompare')">Compare</a>
-    <a href="#" class="nav-link">Login</a>
+    <a href="#" class="nav-link" @click.prevent="$emit('toggleCal')">Track</a>
+    <a href="#" class="nav-link" @click.prevent="$emit('toggleCompare')">Compare</a>
+
+    <template v-if="user">
+      <span class="nav-user">Hej, {{ user.email }}</span>
+      <a href="#" class="nav-link" @click.prevent="$emit('logout')">Logga ut</a>
+    </template>
+
+    <template v-else>
+      <a href="#" class="nav-link" @click.prevent="$emit('openAuth', 'login')">Logga in</a>
+      <a href="#" class="nav-link" @click.prevent="$emit('openAuth', 'register')">Registrera</a>
+    </template>
   </ul>
 </nav>
 </template>
 
 <script>
 export default {
-  name: "Navbar"
+  name: "Navbar",
+  props: {
+    user: {
+      type: Object,
+      default: null
+    }
+  }
 }
 </script>
 
