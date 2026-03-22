@@ -11,7 +11,7 @@
 
     <div class="hero-content">
       <h1 class="hero-text">Välj smartare direkt.</h1>
-      <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller. Registera dig och börja räkna direkt.</p>
+      <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller. Registera dig <strong>nu</strong> och börja räkna direkt.</p>
       <button>Registrera dig</button>
       <Tracker :showTracker="showTracker"/>
     </div>
@@ -75,15 +75,7 @@ html, body {
 }
 
 .hero-video {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.5) blur(0px);
-  transform: scale(1.1);
-  z-index: 0;
+  @include hero-video;
 }
 
 .hero-content {
