@@ -19,14 +19,16 @@
       <h1 class="hero-text">Välj smartare direkt.</h1>
       <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller. Registera dig och börja räkna direkt.</p>
       <button>Registrera dig</button>
-      <Tracker :showTracker="showTracker"/>
+
     </div>
   </header>
 
   <!-- Main content -->
   <main class="main-body">
-    <section class="restaurang-card"></section>
-    <CompareComponent :showCompareWindow="showCompareWindow"/>
+    <section class="restaurang-card">
+      <Tracker ref="trackerSection" :showTracker="showTracker" :foods="selectedFoods"
+/></section>
+    <CompareComponent :showCompareWindow="showCompareWindow" @updateFoods="selectedFoods = $event"/>
   </main>
 
   <AuthModal
@@ -60,12 +62,20 @@ export default {
       showCompareWindow: false,
       showAuthModal: false,
       authMode: 'login',
-      currentUser: null
+      currentUser: null,
+      selectedFoods: [],
     }
   },
   methods: {
     toggleCal() {
-      this.showTracker = !this.showTracker
+      this.showTracker = true
+
+      this.$nextTick(() => {
+        this.$refs.trackerSection.$el.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        })
+      })
     },
     toggleCompare() {
       this.showCompareWindow = !this.showCompareWindow
@@ -164,6 +174,7 @@ html, body {
 .main-body {
   padding: 60px 20px 20px;
   height: 100vh;
+  background-color: $default-color;
 }
 
 /* --- Transitions --- */

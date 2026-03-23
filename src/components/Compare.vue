@@ -99,7 +99,8 @@ export default {
         }
       }
       if (this.selectedFoods.length < 5) {
-        this.selectedFoods.push(food);
+        this.selectedFoods.push(food)
+        this.$emit('updateFoods', this.selectedFoods);
       }
       // rensa sökresultat
       this.searchQuery = '';
@@ -107,6 +108,7 @@ export default {
     },
     remove(index) {
       this.selectedFoods.splice(index, 1);
+      this.$emit('updateFoods', this.selectedFoods)
     },
     // toggleCompare() {
     //   this.showCompareWindow = !this.showCompareWindow
@@ -130,7 +132,7 @@ div {
 input {
   padding: 10px;
   margin: 10px 0;
-  width: 300px;
+  width: 350px;
   border: 2px solid #ccc;
   border-radius: 5px;
   font-size: 16px;
@@ -188,18 +190,15 @@ h3 {
 
   /* Sökruta visas över video och hamnar snyggt och centrerat*/
   .compare-overlay {
-    position: absolute;
-    top: 20%;                     /* Flyttat ner den lite så header syns tydligt */
+    position: relative;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 10;                  /* placerad över video (z-index -1) */
-    background: rgba(255, 255, 255, 0.95);
+    z-index: 10;
     padding: 15px;
     border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    max-width: 80%;
+    max-width: 100%;
     width: 400px;
-    max-height: 70vh;
+    max-height: 50vh;
     overflow-y: auto;
   }
 
