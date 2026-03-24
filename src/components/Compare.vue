@@ -39,7 +39,7 @@
       <thead>
         <tr>
           <th>nutrient</th>
-          <th v-for="food in selectedFoods" :key="food.restaurantId + '-' + food.id">
+          <th v-for="(food, index) in selectedFoods" :key="food.restaurantId + '-' + food.id" :class="{ winner: index === winnerIndex }">
             {{ food.name }}
           </th>
         </tr>
@@ -47,7 +47,7 @@
       <tbody>
         <tr v-for="field in nutritionFields" :key="field">
           <td>{{ field }}</td>
-          <td v-for="food in selectedFoods" :key="food.restaurantId + '-' + food.id">
+          <td v-for="(food, index) in selectedFoods" :key="food.restaurantId + '-' + food.id" :class="{ winner: index === winnerIndex }">
             {{ food[field] }}
           </td>
         </tr>
@@ -110,11 +110,29 @@ export default {
       this.selectedFoods.splice(index, 1);
       this.$emit('updateFoods', this.selectedFoods)
     },
-    // toggleCompare() {
-    //   this.showCompareWindow = !this.showCompareWindow
-    // }
   },
-   props:{
+  computed: {
+    winnerIndex() {
+      if (this.selectedFoods.length < 2) return -1;
+      
+      let bestScore = -Infinity;
+      let winner = -1;
+      
+      this.selectedFoods.forEach((food, index) => {
+        // Calculate health score: protein - fat - carbs - calories
+        // Higher score is better (more protein, less fat/carbs/calories)
+        const score = (food.protein || 0) - (food.fat || 0) - (food.carbs || 0) - (food.calories || 0);
+        
+        if (score > bestScore) {
+          bestScore = score;
+          winner = index;
+        }
+      });
+      
+      return winner;
+    }
+  },
+  props:{
     showCompareWindow:Boolean
 }
 };
@@ -176,6 +194,10 @@ th, td {
 th {
   background-color: #f2f2f2;
   font-weight: bold;
+}
+.winner {
+  background-color: #4CAF50 !important;
+  color: white !important;
 }
 tr:nth-child(even) {
   background-color: #f9f9f9;
