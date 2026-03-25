@@ -137,9 +137,81 @@ export default {
 }
 };
 </script>
+
 <style scoped lang="scss" >
 
 @use "../sass/global.scss" as *;
+div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+input {
+  padding: 10px;
+  margin: 10px 0;
+  width: 350px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+ul{
+  list-style-type: none;
+  padding: 0;
+  margin: 10px 0;
+}
+li {
+  padding: 10px;
+  margin: 5px 0;
+  background-color: #f9f9f9;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+button {
+  margin-left: 8px;
+  padding: 5px 10px;
+  background-color:darkorange;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #0056b3;
+}
+table {
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  background-color: #ccc;
+}
+th, td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+.winner {
+  background-color: #4CAF50 !important;
+  color: white !important;
+}
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+tr:hover {
+  background-color: #f1f1f1;
+}
+h3 {
+  color: #333;
+  margin-top: 20px;
+}
+
+
 .compare-overlay {
   @include border;
   position: relative;
