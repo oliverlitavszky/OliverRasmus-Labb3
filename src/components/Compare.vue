@@ -35,33 +35,24 @@
     </div>
 
     <!-- jämnförelse för olika maträtter -->
-   <div v-if="selectedFoods.length > 0" class="compare-grid">
-  <div v-for="food in selectedFoods" :key="food.restaurantId + '-' + food.id" class="food-card">
-    <h3>{{ food.name }}</h3>
-
-    <div class="nutrition-row">
-      <span>{{ food.calories }} kcal</span><br>
-      <span><strong>protein: </strong> {{ food.protein }}g</span>
-      <span><strong> carbs:</strong> {{ food.carbs }}g</span>
-      <span><strong> fat:</strong>{{ food.fat }}g</span>
-    </div>
-
-    <div class="nutrition-row secondary">
-      <span> Sugar: {{ food.sugar }}g</span>
-      <span> Fiber: {{ food.fiber }}g</span>
-      <span> Salt: {{ food.sodium }}mg</span>
-    </div>
-
-    <div class="price">
-      {{ food.price }} kr
-    </div>
-
-    <button @click="remove(selectedFoods.indexOf(food))">
-      Remove
-    </button>
-
-  </div>
-</div>
+    <table v-if="selectedFoods.length > 1" border="1" cellpadding="4">
+      <thead>
+        <tr>
+          <th>nutrient</th>
+          <th v-for="(food, index) in selectedFoods" :key="food.restaurantId + '-' + food.id" :class="{ winner: index === winnerIndex }">
+            {{ food.name }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="field in nutritionFields" :key="field">
+          <td>{{ field }}</td>
+          <td v-for="(food, index) in selectedFoods" :key="food.restaurantId + '-' + food.id" :class="{ winner: index === winnerIndex }">
+            {{ food[field] }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </template>
 
@@ -119,17 +110,33 @@ export default {
       this.selectedFoods.splice(index, 1);
       this.$emit('updateFoods', this.selectedFoods)
     },
-    // toggleCompare() {
-    //   this.showCompareWindow = !this.showCompareWindow
-    // }
   },
-   props:{
+  computed: {
+    winnerIndex() {
+      if (this.selectedFoods.length < 2) return -1;
+
+      let bestScore = -Infinity;
+      let winner = -1;
+
+      this.selectedFoods.forEach((food, index) => {
+        // Calculate health score: protein - fat - carbs - calories
+        // Higher score is better (more protein, less fat/carbs/calories)
+        const score = (food.protein || 0) - (food.fat || 0) - (food.carbs || 0) - (food.calories || 0);
+
+        if (score > bestScore) {
+          bestScore = score;
+          winner = index;
+        }
+      });
+
+      return winner;
+    }
+  },
+  props:{
     showCompareWindow:Boolean
 }
 };
 </script>
-
-
 <style scoped lang="scss" >
 
 @use "../sass/global.scss" as *;
