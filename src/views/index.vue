@@ -18,7 +18,7 @@
     <div class="hero-content">
       <h1 class="hero-text">Välj smartare direkt.</h1>
       <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller. Registera dig och börja räkna direkt.</p>
-      <button>Kom igång</button>
+      <button @click="openAuth('register')">Kom igång</button>
 
     </div>
   </header>
