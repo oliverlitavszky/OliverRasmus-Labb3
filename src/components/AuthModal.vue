@@ -101,8 +101,8 @@ export default {
       }
 
       if (this.mode === 'register') {
-        if (password.length < 8) {
-          this.error = 'Lösenordet måste vara minst 8 tecken.';
+        if (password.length < 6) {
+          this.error = 'Lösenordet måste vara minst 6 tecken.';
           return;
         }
         if (password !== this.confirmPassword) {
