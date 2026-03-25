@@ -35,24 +35,33 @@
     </div>
 
     <!-- jämnförelse för olika maträtter -->
-    <table v-if="selectedFoods.length > 1" border="1" cellpadding="4">
-      <thead>
-        <tr>
-          <th>nutrient</th>
-          <th v-for="food in selectedFoods" :key="food.restaurantId + '-' + food.id">
-            {{ food.name }}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="field in nutritionFields" :key="field">
-          <td>{{ field }}</td>
-          <td v-for="food in selectedFoods" :key="food.restaurantId + '-' + food.id">
-            {{ food[field] }}
-          </td>
-        </tr>
-      </tbody>
-    </table>
+   <div v-if="selectedFoods.length > 0" class="compare-grid">
+  <div v-for="food in selectedFoods" :key="food.restaurantId + '-' + food.id" class="food-card">
+    <h3>{{ food.name }}</h3>
+
+    <div class="nutrition-row">
+      <span>{{ food.calories }} kcal</span><br>
+      <span><strong>protein: </strong> {{ food.protein }}g</span>
+      <span><strong> carbs:</strong> {{ food.carbs }}g</span>
+      <span><strong> fat:</strong>{{ food.fat }}g</span>
+    </div>
+
+    <div class="nutrition-row secondary">
+      <span> Sugar: {{ food.sugar }}g</span>
+      <span> Fiber: {{ food.fiber }}g</span>
+      <span> Salt: {{ food.sodium }}mg</span>
+    </div>
+
+    <div class="price">
+      {{ food.price }} kr
+    </div>
+
+    <button @click="remove(selectedFoods.indexOf(food))">
+      Remove
+    </button>
+
+  </div>
+</div>
   </div>
 </template>
 
@@ -120,86 +129,86 @@ export default {
 };
 </script>
 
-<style scoped>
-/* Basic styling for inner content only */
-div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 10px;
-  font-family: Arial, Helvetica, sans-serif;
-}
-input {
-  padding: 10px;
-  margin: 10px 0;
-  width: 350px;
-  border: 2px solid #ccc;
-  border-radius: 5px;
-  font-size: 16px;
-}
-ul{
-  list-style-type: none;
-  padding: 0;
-  margin: 10px 0;
-}
-li {
-  padding: 10px;
-  margin: 5px 0;
-  background-color: #f9f9f9;
-  border-radius: 3px;
-  cursor: pointer;
+
+<style scoped lang="scss" >
+
+@use "../sass/global.scss" as *;
+.compare-overlay {
+  @include border;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 65%;
+  padding: 18px;
+  border-radius: 24px;
+  background: $default-color;
+
 }
 
-button {
-  margin-left: 8px;
-  padding: 5px 10px;
-  background-color:darkorange;
+.compare-overlay input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom:16px;
+  border-radius: 16px;
+  font-size: 16px;
+  outline: none;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+.compare-overlay h3 {
+  margin: 14px 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.compare-overlay ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.compare-overlay li {
+  position: relative;
+  padding: 14px 56px 14px 16px;
+  margin: 10px 0;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  color: #222;
+}
+
+.compare-overlay li:hover {
+  box-shadow: 0 0 4px rgba(0, 0, 0, .2);
+}
+
+.compare-overlay h3 + ul li {
+  cursor: default;
+}
+
+.compare-overlay button {
+  margin-left: 10px;
+  padding: 7px 12px;
+  background: #ff7a00;
   color: white;
   border: none;
-  border-radius: 3px;
+  border-radius: 999px;
   cursor: pointer;
-}
-button:hover {
-  background-color: #0056b3;
-}
-table {
-  border-collapse: collapse;
-  margin-top: 20px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  background-color: #ccc;
-}
-th, td {
-  padding: 12px;
-  text-align: center;
-  border: 1px solid #ddd;
-}
-th {
-  background-color: #f2f2f2;
-  font-weight: bold;
-}
-tr:nth-child(even) {
-  background-color: #f9f9f9;
-}
-tr:hover {
-  background-color: #f1f1f1;
-}
-h3 {
-  color: #333;
-  margin-top: 20px;
+  font-weight: 700;
 }
 
-  /* Sökruta visas över video och hamnar snyggt och centrerat*/
-  .compare-overlay {
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    padding: 15px;
-    border-radius: 8px;
-    max-width: 100%;
-    width: 400px;
-    max-height: 50vh;
-    overflow-y: auto;
-  }
+.compare-overlay button:hover {
+  background: $secondary-color;
+}
 
+
+.compare-overlay p {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 14px;
+}
 </style>

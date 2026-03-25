@@ -103,7 +103,9 @@ export default {
 @use "../sass/global.scss" as *;
 
 .cal-window {
+  @include border;
   position: relative;
+  background: rgba(255, 240, 223, 0.307);
   margin: 40px auto;
   padding: 90px 40px 40px 40px;
   width: 950px;

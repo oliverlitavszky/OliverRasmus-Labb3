@@ -18,7 +18,7 @@
     <div class="hero-content">
       <h1 class="hero-text">Välj smartare direkt.</h1>
       <p>Tänk om du på 10 sekunder kunde veta vilket snabbmatsval som faktiskt är bäst för dig – utan att läsa krångliga näringstabeller. Registera dig och börja räkna direkt.</p>
-      <button>Registrera dig</button>
+      <button>Kom igång</button>
 
     </div>
   </header>
@@ -28,7 +28,7 @@
     <section class="restaurang-card">
       <Tracker ref="trackerSection" :showTracker="showTracker" :foods="selectedFoods"
 /></section>
-    <CompareComponent :showCompareWindow="showCompareWindow" @updateFoods="selectedFoods = $event"/>
+    <CompareComponent  ref="trackerSection" :showCompareWindow="showCompareWindow" @updateFoods="selectedFoods = $event"/>
   </main>
 
   <AuthModal
@@ -39,6 +39,35 @@
     @register="onRegister"
     @switch-mode="switchAuthMode"
   />
+
+  <footer class="footer">
+  <div class="footer-content">
+
+    <div class="footer-section">
+      <h3>NutriChoice</h3>
+      <p>Jämför, räkna och sätt dina mål. Välj smartare direkt.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Funktioner</h4>
+      <a href="#">Jämför måltider</a>
+      <a href="#">Track mål</a>
+      <a href="#">Register</a>
+    </div>
+
+    <div class="footer-section">
+      <h4>Företag</h4>
+      <a href="#">Om oss</a>
+      <a href="#">Kontakt</a>
+      <a href="#">Säkerhet</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Grupprojekt
+  </div>
+</footer>
 </template>
 
 <script>
@@ -79,6 +108,13 @@ export default {
     },
     toggleCompare() {
       this.showCompareWindow = !this.showCompareWindow
+
+      this.$nextTick(() => {
+        this.$refs.trackerSection.$el.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        })
+      })
     },
     openAuth(mode = 'login') {
       this.authMode = mode;
@@ -173,18 +209,69 @@ html, body {
 
 .main-body {
   padding: 60px 20px 20px;
-  height: 100vh;
+  height: 125vh;
   background-color: $default-color;
 }
 
-/* --- Transitions --- */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s;
+.footer {
+  height: 35vh;
+  background: #1a1a1a;
+  color: white;
+  padding: 40px 60px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  width: 100%;
+  margin: auto;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-section h3 {
+  margin: 0;
+  font-size: 22px;
+  color: $secondary-color;
+}
+
+.footer-section h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #ddd;
+}
+
+.footer-section a {
+  text-decoration: none;
+  color: #aaa;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.footer-section a:hover {
+  color: darkorange;
+}
+
+.footer-section p {
+  color: #999;
+  max-width: 250px;
+  font-size: 14px;
+}
+
+.footer-bottom {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  border-top: 1px solid $primary-color;
+  padding-top: 15px;
 }
 
 </style>
