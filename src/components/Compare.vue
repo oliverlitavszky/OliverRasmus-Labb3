@@ -290,4 +290,68 @@ h3 {
   color: #666;
   font-size: 14px;
 }
+
+/* Mobile 375px */
+@media (max-width: 600px){
+
+.compare-overlay{
+  width: 95%;
+  padding: 12px;
+  left: 0;
+  transform: none;
+}
+
+/* fix global div flex problem on mobile */
+.compare-overlay > div{
+  width: 100%;
+}
+
+input{
+  width: 100%;
+  font-size: 14px;
+  padding: 10px;
+}
+
+/* make list items tighter */
+.compare-overlay li{
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* button fits mobile */
+button{
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+/* make table scroll horizontally instead of breaking layout */
+table{
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+}
+
+/* smaller cells */
+th,td{
+  padding: 8px;
+  font-size: 13px;
+  min-width: 70px;
+}
+
+/* nutrient column stays readable */
+td:first-child{
+  font-weight: bold;
+  min-width: 100px;
+}
+
+h3{
+  font-size: 16px;
+}
+
+p{
+  font-size: 13px;
+}
+
+}
 </style>

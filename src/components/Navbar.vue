@@ -93,6 +93,56 @@ button {
   margin-right: auto;
 }
 
+@media (max-width: 700px) {
+
+
+.navbar {
+  position: relative;
+  flex-direction: column;
+  padding: 10px;
+  text-align: center;
+  width: 100%;
+  margin-top: 0;
+  border-radius: 0;
+}
+
+.navbar-left {
+  flex-direction: column;
+}
+
+.navbar h1 {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.logo {
+  display: none;
+}
+
+.nav-links {
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 0 0;
+  width: 100%;
+}
+
+.nav-links a {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.08);
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,0.15);
+  text-decoration: none;
+}
+
+.nav-user {
+  font-size: 13px;
+}
+
+}
 
 
 </style>

@@ -207,4 +207,47 @@ export default {
     0 10px 30px rgba(255, 170, 70, 0.15),
     inset 0 0 0 1px rgba(255, 170, 70, 0.15);
 }
+
+/* Mobile 375px */
+@media (max-width: 600px) {
+
+.cal-window {
+  width: 95%;
+  padding: 70px 15px 25px 15px;
+  gap: 15px;
+}
+
+.calorie-progress {
+  padding: 0 15px;
+  top: 15px;
+}
+
+.calorie-text {
+  font-size: 12px;
+}
+
+.progress-bar {
+  height: 6px;
+}
+
+/* make macro circles smaller */
+.macro-circle {
+  width: 95px;
+  height: 95px;
+}
+
+.value {
+  font-size: 22px;
+}
+
+.label {
+  font-size: 12px;
+}
+
+/* stack nicer */
+.cal-window {
+  justify-content: center;
+}
+
+}
 </style>

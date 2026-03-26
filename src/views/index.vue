@@ -274,4 +274,62 @@ html, body {
   padding-top: 15px;
 }
 
+/* Mobile 375px */
+@media (max-width: 600px){
+
+.hero{
+  height: 70vh;
+}
+
+.hero-text{
+  font-size: 34px;
+}
+
+.hero-content{
+  margin-top: 0;
+  padding: 20px;
+}
+
+.hero-content p{
+  max-width: 90%;
+  font-size: 14px;
+}
+
+.hero-content button{
+  width: 60%;
+  padding: 10px;
+}
+
+/* main section */
+.main-body{
+  height: auto;
+  padding: 30px 10px;
+}
+
+/* footer */
+.footer{
+  height: auto; /* allow stacking */
+  padding: 25px 20px;
+}
+
+.footer-content{
+  flex-direction: column;
+  gap: 25px;
+  text-align: center;
+}
+
+.footer-section{
+  align-items: center;
+}
+
+.footer-section p{
+  max-width: 90%;
+}
+
+.footer-bottom{
+  margin-top: 15px;
+}
+
+}
+
 </style>
