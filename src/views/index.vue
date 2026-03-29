@@ -78,7 +78,6 @@ import AuthModal from '../components/AuthModal.vue';
 import { getCurrentUser, logoutUser } from '../services/functions';
 
 export default {
-  name: 'IndexView',
   components: {
     CompareComponent,
     Navbar,
@@ -274,7 +273,6 @@ html, body {
   padding-top: 15px;
 }
 
-/* Mobile 375px */
 @media (max-width: 600px){
 
 .hero{
@@ -300,15 +298,13 @@ html, body {
   padding: 10px;
 }
 
-/* main section */
 .main-body{
   height: auto;
   padding: 30px 10px;
 }
 
-/* footer */
 .footer{
-  height: auto; /* allow stacking */
+  height: auto;
   padding: 25px 20px;
 }
 

@@ -8,7 +8,7 @@
         </div>
 
         <div class="progress-bar">
-          <div class="progress-fill" :style="{ width: calorieWidth }"></div>
+          <div class="progress-fill" :style="{ width: calorieBar }"></div>
         </div>
       </div>
 
@@ -32,9 +32,7 @@
 
 <script>
 export default {
-  name: "Tracker",
-
-  props: {
+props: {
     showTracker: Boolean,
     foods: {
       type: Array,
@@ -92,7 +90,7 @@ export default {
       return total
     },
 
-    calorieWidth() {
+    calorieBar() {
       return Math.min((this.totalCalories / this.calorieGoal) * 100, 100) + "%"
     }
   }
@@ -208,7 +206,6 @@ export default {
     inset 0 0 0 1px rgba(255, 170, 70, 0.15);
 }
 
-/* Mobile 375px */
 @media (max-width: 600px) {
 
 .cal-window {
@@ -230,7 +227,6 @@ export default {
   height: 6px;
 }
 
-/* make macro circles smaller */
 .macro-circle {
   width: 95px;
   height: 95px;
@@ -244,7 +240,6 @@ export default {
   font-size: 12px;
 }
 
-/* stack nicer */
 .cal-window {
   justify-content: center;
 }
